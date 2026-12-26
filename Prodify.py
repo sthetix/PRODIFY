@@ -472,7 +472,7 @@ input_frame = tk.Frame(root)
 input_frame.grid(row=0, column=0, columnspan=3, pady=10)
 
 input_var = tk.StringVar()
-input_var.trace("w", limit_input_length)
+input_var.trace_add("write", limit_input_length)
 
 prodinfo_label = tk.Label(input_frame, text="Current Serial Number ")
 prodinfo_label.grid(row=0, column=0, padx=(0, 0), pady=5, sticky=tk.W)
@@ -489,7 +489,7 @@ bezel_color_entry = tk.StringVar()
 color_entries['Bezel Color'] = bezel_color_entry
 bezel_color_input = tk.Entry(input_frame, textvariable=bezel_color_entry, width=30)
 bezel_color_input.grid(row=2, column=1, padx=(0, 5), pady=5, sticky=tk.W)
-bezel_color_entry.trace("w", lambda *args: limit_hex_input('Bezel Color'))
+bezel_color_entry.trace_add("write", lambda *args: limit_hex_input('Bezel Color'))
 
 main_color_label = tk.Label(input_frame, text="Main Color")
 main_color_label.grid(row=3, column=0, padx=(0, 0), pady=5, sticky=tk.W)
@@ -497,7 +497,7 @@ main_color_entry = tk.StringVar()
 color_entries['Main Color'] = main_color_entry
 main_color_input = tk.Entry(input_frame, textvariable=main_color_entry, width=30)
 main_color_input.grid(row=3, column=1, padx=(0, 5), pady=5, sticky=tk.W)
-main_color_entry.trace("w", lambda *args: limit_hex_input('Main Color'))
+main_color_entry.trace_add("write", lambda *args: limit_hex_input('Main Color'))
 
 color_frame = tk.Frame(input_frame)
 color_frame.grid(row=2, column=1, rowspan=2, padx=(0, 0), pady=5, sticky=tk.E)
